@@ -1,0 +1,2 @@
+# Uses the analyzer defaults; add flutter_lints later if wanted.
+analyzer: {}

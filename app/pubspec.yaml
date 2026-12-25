@@ -1,0 +1,17 @@
+name: campuslink
+description: CampusLink VPN client (Stage 3 UI foundation, no VPN yet).
+publish_to: none
+version: 0.3.0+1
+environment:
+  sdk: ^3.12.0
+dependencies:
+  flutter: {sdk: flutter}
+dev_dependencies:
+  flutter_test: {sdk: flutter}
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Inter
+      fonts: [{asset: assets/fonts/Inter.ttf}]
+    - family: SpaceGrotesk
+      fonts: [{asset: assets/fonts/SpaceGrotesk.ttf}]
