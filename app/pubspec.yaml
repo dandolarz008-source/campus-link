@@ -1,11 +1,13 @@
 name: campuslink
-description: CampusLink VPN client (Stage 3 UI foundation, no VPN yet).
+description: CampusLink VPN client (Stage 4 accounts, no VPN yet).
 publish_to: none
-version: 0.3.0+1
+version: 0.4.0+2
 environment:
   sdk: ^3.12.0
 dependencies:
   flutter: {sdk: flutter}
+  flutter_secure_storage: ^11.2.0
+  supabase_flutter: ^2.18.6
 dev_dependencies:
   flutter_test: {sdk: flutter}
 flutter:

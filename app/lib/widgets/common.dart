@@ -72,8 +72,16 @@ class ClRow extends StatelessWidget {
 
 /// Scrollable page with a mock-data banner, title and entrance animation.
 class ClPage extends StatelessWidget {
-  const ClPage({super.key, required this.title, required this.children});
+  const ClPage({
+    super.key,
+    required this.title,
+    required this.children,
+    this.banner = 'MOCK DATA · UI preview, no VPN connection',
+  });
   final String title;
+
+  /// Warning above the title; null for screens that show only real data.
+  final String? banner;
   final List<Widget> children;
 
   @override
@@ -98,14 +106,16 @@ class ClPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                'MOCK DATA · UI preview, no VPN connection',
-                style: ClType.caption.copyWith(
-                  color: ClColors.warning,
-                  fontWeight: FontWeight.w700,
+              if (banner != null) ...[
+                Text(
+                  banner!,
+                  style: ClType.caption.copyWith(
+                    color: ClColors.warning,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              const SizedBox(height: ClSpace.sm),
+                const SizedBox(height: ClSpace.sm),
+              ],
               Semantics(header: true, child: Text(title, style: ClType.title)),
               for (final c in children) ...[
                 const SizedBox(height: ClSpace.md),

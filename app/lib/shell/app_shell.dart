@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../auth/auth_service.dart';
 import '../design/tokens.dart';
 import '../screens/home_screen.dart';
 import '../screens/servers_screen.dart';
@@ -17,8 +18,9 @@ const _tabs = [
 
 /// Bottom tabs under 600 dp, rail to 1023 dp, sidebar from 1024 dp.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.state});
+  const AppShell({super.key, required this.state, required this.auth});
   final AppState state;
+  final AuthService auth;
   @override
   State<AppShell> createState() => _AppShellState();
 }
@@ -49,7 +51,7 @@ class _AppShellState extends State<AppShell> {
       HomeScreen(state: widget.state, onChangeServer: () => _go(1)),
       ServersScreen(state: widget.state),
       const UsageScreen(),
-      SettingsScreen(state: widget.state),
+      SettingsScreen(state: widget.state, auth: widget.auth),
     ];
     // All pages stay alive so search text and scroll position survive.
     final body = Stack(
