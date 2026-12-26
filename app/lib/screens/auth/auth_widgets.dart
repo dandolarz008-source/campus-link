@@ -91,7 +91,7 @@ class _AuthFieldState extends State<AuthField> {
     obscureText: widget.obscure && !visible,
     enableSuggestions: !widget.obscure,
     autocorrect: false,
-    keyboardType: keyboard,
+    keyboardType: widget.keyboard,
     autofillHints: widget.autofill == null ? null : [widget.autofill!],
     decoration: InputDecoration(
       labelText: widget.label,
