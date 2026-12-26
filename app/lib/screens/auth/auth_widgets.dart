@@ -60,7 +60,7 @@ String? validateNewPassword(String? v) =>
     (v ?? '').length >= 8 ? null : 'Use at least 8 characters';
 
 /// Text field styled like the Servers search box.
-class AuthField extends StatelessWidget {
+class AuthField extends StatefulWidget {
   const AuthField({
     super.key,
     required this.label,
@@ -78,17 +78,30 @@ class AuthField extends StatelessWidget {
   final String? autofill;
 
   @override
+  State<AuthField> createState() => _AuthFieldState();
+}
+
+class _AuthFieldState extends State<AuthField> {
+  bool visible = false;
+
+  @override
   Widget build(BuildContext context) => TextFormField(
-    controller: controller,
-    validator: validator,
-    obscureText: obscure,
-    enableSuggestions: !obscure,
+    controller: widget.controller,
+    validator: widget.validator,
+    obscureText: widget.obscure && !visible,
+    enableSuggestions: !widget.obscure,
     autocorrect: false,
     keyboardType: keyboard,
-    autofillHints: autofill == null ? null : [autofill!],
+    autofillHints: widget.autofill == null ? null : [widget.autofill!],
     decoration: InputDecoration(
-      labelText: label,
+      labelText: widget.label,
       border: const OutlineInputBorder(),
+      suffixIcon: widget.obscure
+          ? IconButton(
+              onPressed: () => setState(() => visible = !visible),
+              icon: Icon(visible ? Icons.visibility_off : Icons.visibility),
+            )
+          : null,
     ),
   );
 }
